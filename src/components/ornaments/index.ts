@@ -9,5 +9,5 @@ export { default as ShyrdakTile } from './ShyrdakTile';
 export { default as OrnamentBorder } from './OrnamentBorder';
 export { default as OrnamentDivider } from './OrnamentDivider';
 export { default as CornerOrnament } from './CornerOrnament';
-export { meanderTile, hornStripTile, shyrdakTile } from './tiles';
+export { meanderTile, tumarStripTile, hornStripTile, shyrdakTile } from './tiles';
 export type { OrnamentProps } from './types';

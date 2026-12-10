@@ -49,18 +49,6 @@
   }
 }
 
-/* shirdak ornament: alternating chevron strip */
-.ornament-strip {
-  height: 12px;
-  background-image: repeating-linear-gradient(
-    90deg,
-    #c8102e 0 16px,
-    #f9c80e 16px 32px,
-    #1b2a41 32px 48px,
-    #f9c80e 48px 64px
-  );
-}
-
 .ornament-diamond {
   background-image:
     linear-gradient(135deg, rgba(200, 16, 46, 0.10) 25%, transparent 25%),

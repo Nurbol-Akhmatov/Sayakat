@@ -1,11 +1,11 @@
 import { useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { QRCodeSVG } from 'qrcode.react';
-import { CheckCircle2, Circle, Download, Share2, Car, Home, Compass as CompassIcon, Copy, ChevronLeft } from 'lucide-react';
+import { CircleCheck as CheckCircle2, Circle, Download, Share2, Car, Chrome as Home, Compass as CompassIcon, Copy, ChevronLeft } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import { formatSom } from '@/lib/format';
 import type { TicketSlot } from '@/context/AppContext';
-import { OrnamentDivider, Tunduk } from '@/components/ornaments';
+import { OrnamentBorder, OrnamentDivider, Tunduk } from '@/components/ornaments';
 
 const SLOT_META: Record<TicketSlot['kind'], { icon: typeof Car; labelKey: 'ticket.driver' | 'ticket.stay' | 'ticket.guide' }> = {
   driver: { icon: Car, labelKey: 'ticket.driver' },
@@ -67,7 +67,7 @@ export default function Ticket() {
 
   return (
     <div className="mx-auto max-w-md animate-fade-up">
-      <div className="ornament-strip rounded-t-3xl" aria-hidden />
+      <OrnamentBorder height={12} color="var(--red)" className="rounded-t-3xl" />
       <div ref={cardRef} className="ticket-perf relative overflow-hidden border border-brand-navy/10 bg-white shadow-lg">
         <div className="bg-gradient-to-br from-brand-navy to-[#2A3D5C] px-5 py-6 text-center text-white">
           <Tunduk size={44} color="var(--yellow)" className="mx-auto mb-2" />

@@ -1,4 +1,4 @@
-import { meanderTile } from './tiles';
+import { tumarStripTile } from './tiles';
 
 interface OrnamentBorderProps {
   height?: number;
@@ -6,8 +6,7 @@ interface OrnamentBorderProps {
   color?: string;
 }
 
-// Horizontal strip: seamless meander wave, repeated via CSS repeat-x with a
-// fixed 24x32 tile so it never stretches. Color flows through the prop.
+// Horizontal strip: seamless geometric tumar and shyrdak motif, repeated without stretching.
 export default function OrnamentBorder({ height = 32, className, color }: OrnamentBorderProps) {
   const c = color ?? 'var(--yellow, #F9C80E)';
   return (
@@ -15,9 +14,9 @@ export default function OrnamentBorder({ height = 32, className, color }: Orname
       className={className}
       style={{
         height,
-        backgroundImage: meanderTile(c),
+        backgroundImage: tumarStripTile(c),
         backgroundRepeat: 'repeat-x',
-        backgroundSize: '24px 32px',
+        backgroundSize: '96px 32px',
         backgroundPosition: 'left top',
       }}
       aria-hidden="true"

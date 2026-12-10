@@ -5,6 +5,11 @@ export const meanderTile = (color: string): string => {
   return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
 };
 
+export const tumarStripTile = (color: string): string => {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 32" width="96" height="32" fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round"><path d="M0 4 H8 L16 12 L24 4 H32 L40 12 L48 4 H56 L64 12 L72 4 H80 L88 12 L96 4"/><path d="M0 28 H8 L16 20 L24 28 H32 L40 20 L48 28 H56 L64 20 L72 28 H80 L88 20 L96 28"/><path d="M0 16 L8 8 L16 16 L8 24 Z M16 16 L24 8 L32 16 L24 24 Z M32 16 L40 8 L48 16 L40 24 Z M48 16 L56 8 L64 16 L56 24 Z M64 16 L72 8 L80 16 L72 24 Z M80 16 L88 8 L96 16 L88 24 Z"/><path d="M8 16 L12 12 L16 16 L12 20 Z M40 16 L44 12 L48 16 L44 20 Z M72 16 L76 12 L80 16 L76 20 Z" fill="${color}" stroke="none"/></svg>`;
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+};
+
 // Koshkar muyuz strip tile, 64x32 (2:1), seamless horizontal repeat.
 export const hornStripTile = (color: string): string => {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 32" width="64" height="32" fill="none" stroke="${color}" stroke-width="6" stroke-linecap="round"><path d="M32 24 C38 24 47 20 47 13 C47 7 41 5 37 8 C34 10 35 15 39 15"/><path d="M32 24 C26 24 17 20 17 13 C17 7 23 5 27 8 C30 10 29 15 25 15"/><circle cx="32" cy="24" r="4" fill="${color}" stroke="none"/><path d="M0 16 L6 10 L12 16 L6 22 Z" fill="${color}" stroke="none"/><path d="M52 16 L58 10 L64 16 L58 22 Z" fill="${color}" stroke="none"/></svg>`;

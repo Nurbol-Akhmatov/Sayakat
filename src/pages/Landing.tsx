@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { QrCode, ArrowRight } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import { routes } from '@/data/routes';
-import { KoshkarMuyuz, OrnamentDivider, Tumar, Tunduk, hornStripTile } from '@/components/ornaments';
+import { KoshkarMuyuz, OrnamentBorder, OrnamentDivider, Tumar, Tunduk, tumarStripTile } from '@/components/ornaments';
 import type { TKey } from '@/i18n';
 
 const themeMotifs = {
@@ -28,14 +28,14 @@ export default function Landing() {
   return (
     <div className="animate-fade-up">
       <section className="relative overflow-hidden rounded-3xl px-5 py-12 text-center ring-1 ring-brand-navy/10" style={{ backgroundColor: 'var(--cream)' }}>
-        {/* repeating shyrdak pattern backdrop */}
+        {/* geometric shyrdak pattern backdrop */}
         <div className="absolute inset-0 opacity-20" aria-hidden="true">
           <div
             className="h-full w-full"
             style={{
-              backgroundImage: hornStripTile('rgba(200,16,46,0.14)'),
+              backgroundImage: tumarStripTile('rgba(200,16,46,0.14)'),
               backgroundRepeat: 'repeat',
-              backgroundSize: '96px 48px',
+              backgroundSize: '96px 32px',
             }}
           />
         </div>
@@ -43,7 +43,7 @@ export default function Landing() {
         <div className="pointer-events-none absolute -right-6 top-1/2 hidden -translate-y-1/2 md:block" aria-hidden="true">
           <Tunduk size={220} className="animate-spin-slow" color="var(--red)" />
         </div>
-        <div className="ornament-strip absolute inset-x-0 top-0" aria-hidden />
+        <OrnamentBorder height={12} color="var(--red)" className="absolute inset-x-0 top-0" />
         <div className="relative mx-auto max-w-xl">
           <span className="inline-flex items-center gap-2 rounded-full bg-brand-navy/5 px-4 py-1.5 text-xs font-semibold text-brand-navy ring-1 ring-brand-navy/10">
             <QrCode size={14} aria-hidden /> {t('app.heroBadge')}

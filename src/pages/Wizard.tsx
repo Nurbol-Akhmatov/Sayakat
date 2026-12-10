@@ -5,7 +5,7 @@ import { useApp } from '@/context/AppContext';
 import { formatSom } from '@/lib/format';
 import { themeGradient } from '@/data/pricing';
 import type { Theme } from '@/data/routes';
-import { KoshkarMuyuz, Tumar, Tunduk, hornStripTile } from '@/components/ornaments';
+import { KoshkarMuyuz, Tumar, Tunduk, tumarStripTile } from '@/components/ornaments';
 import type { TKey } from '@/i18n';
 
 const TIME_OPTIONS = [
@@ -121,9 +121,9 @@ export default function Wizard() {
                       <span
                         className="block h-full w-full"
                         style={{
-                          backgroundImage: hornStripTile('rgba(255,255,255,0.4)'),
+                          backgroundImage: tumarStripTile('rgba(255,255,255,0.4)'),
                           backgroundRepeat: 'repeat',
-                          backgroundSize: '84px 42px',
+                          backgroundSize: '96px 32px',
                         }}
                       />
                     </span>
