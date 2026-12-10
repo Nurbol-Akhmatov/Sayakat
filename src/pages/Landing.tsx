@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
-import { MapPinOff, QrCode, ArrowRight } from 'lucide-react';
+import { QrCode, ArrowRight } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import { routes } from '@/data/routes';
-import { CornerOrnament, KoshkarMuyuz, OrnamentDivider, ShyrdakTile, Tumar, Tunduk, shyrdakTile } from '@/components/ornaments';
+import { KoshkarMuyuz, OrnamentDivider, Tumar, Tunduk, hornStripTile } from '@/components/ornaments';
 import type { TKey } from '@/i18n';
 
 const themeMotifs = {
@@ -33,9 +33,9 @@ export default function Landing() {
           <div
             className="h-full w-full"
             style={{
-              backgroundImage: shyrdakTile(),
+              backgroundImage: hornStripTile('rgba(200,16,46,0.14)'),
               backgroundRepeat: 'repeat',
-              backgroundSize: '120px 120px',
+              backgroundSize: '96px 48px',
             }}
           />
         </div>
@@ -62,8 +62,8 @@ export default function Landing() {
       <section className="mt-8 grid gap-4 sm:grid-cols-3">
         {advantages.map(({ title, text, motif }) => (
           <div key={title} className="card relative overflow-hidden p-5 hover:shadow-md">
-            <div className="absolute right-0 top-0" aria-hidden="true">
-              <CornerOrnament size={48} />
+            <div className="absolute right-3 top-3 opacity-20" aria-hidden="true">
+              <KoshkarMuyuz size={36} color="var(--red)" className="rotate-90" />
             </div>
             <span className="flex h-11 w-11 items-center justify-center rounded-xl text-brand-red" style={{ backgroundColor: 'rgba(200,16,46,0.1)' }}>
               {motifEl(motif)}
@@ -81,7 +81,7 @@ export default function Landing() {
             return (
               <div key={th} className="card flex items-center gap-3 p-4">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-gold/20 text-brand-navy">
-                  <ShyrdakTile size={28} />
+                  {th === 'photo' ? <Tunduk size={26} /> : th === 'history' ? <Tumar size={26} /> : <KoshkarMuyuz size={26} />}
                 </span>
                 <div className="min-w-0">
                   <p className="truncate text-sm font-semibold text-brand-navy">{t(`theme.${th}` as TKey)}</p>
@@ -97,8 +97,4 @@ export default function Landing() {
       </section>
     </div>
   );
-}
-
-function shyrdakPatternSvg(): string {
-  return '';
 }

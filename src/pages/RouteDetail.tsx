@@ -1,9 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import {
-  Car, Home, Compass as CompassIcon, QrCode, Star, Phone, Clock, AlertTriangle,
-  Lightbulb, ChevronLeft, Calendar, Users,
-} from 'lucide-react';
+import { Car, Chrome as Home, Compass as CompassIcon, QrCode, Star, Phone, Clock, TriangleAlert as AlertTriangle, Lightbulb, ChevronLeft, Users } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import { routes, HUB_NAMES } from '@/data/routes';
 import { calculateRoute, distanceForRoute } from '@/lib/matcher';
@@ -12,7 +9,7 @@ import { getPartner, driverIncludes, stayIncludes, guideIncludes, ticketIncludes
 import { themeGradient, type Tariff } from '@/data/pricing';
 import RouteMap from '@/components/RouteMap';
 import { themeIcons } from '@/pages/themeIcons';
-import { CornerOrnament, KoshkarMuyuz, OrnamentDivider, Tumar } from '@/components/ornaments';
+import { KoshkarMuyuz, OrnamentDivider } from '@/components/ornaments';
 import type { TKey } from '@/i18n';
 
 const TARIFFS: Tariff[] = ['economy', 'standard', 'comfort'];
@@ -113,11 +110,11 @@ export default function RouteDetail() {
       {/* hero */}
       <div className={`relative flex h-36 items-center justify-center overflow-hidden rounded-3xl bg-gradient-to-br ${themeGradient[route.theme]}`}>
         <Icon size={48} aria-hidden className="text-white/90" />
-        <div className="absolute left-0 top-0" aria-hidden="true">
-          <CornerOrnament size={48} color="#FFFFFF" />
+        <div className="absolute bottom-3 left-3 opacity-75" aria-hidden="true">
+          <KoshkarMuyuz size={38} color="#FFFFFF" />
         </div>
-        <div className="absolute right-0 top-0 rotate-90" aria-hidden="true">
-          <CornerOrnament size={48} color="#FFFFFF" />
+        <div className="absolute bottom-3 right-3 opacity-75" aria-hidden="true">
+          <KoshkarMuyuz size={38} color="#FFFFFF" className="scale-x-[-1]" />
         </div>
         {route.permit && (
           <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-brand-gold px-3 py-1 text-xs font-bold text-brand-navy">
@@ -195,8 +192,8 @@ export default function RouteDetail() {
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           {packageCards.map(({ icon: PIcon, title, partner, price, includes, rating, phone }) => (
             <div key={title} className="card relative overflow-hidden p-4">
-              <div className="absolute right-0 top-0" aria-hidden="true">
-                <CornerOrnament size={40} />
+              <div className="absolute bottom-3 right-3 opacity-[0.15]" aria-hidden="true">
+                <KoshkarMuyuz size={32} color="var(--red)" className="rotate-90" />
               </div>
               <div className="flex items-start justify-between gap-2">
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-red/10 text-brand-red">

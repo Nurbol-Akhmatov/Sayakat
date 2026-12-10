@@ -3,9 +3,9 @@ import { useNavigate } from 'react-router-dom';
 import { Minus, Plus, Wallet } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import { formatSom } from '@/lib/format';
-import { themeGradient, type Tariff } from '@/data/pricing';
+import { themeGradient } from '@/data/pricing';
 import type { Theme } from '@/data/routes';
-import { KoshkarMuyuz, ShyrdakTile, Tumar, Tunduk } from '@/components/ornaments';
+import { KoshkarMuyuz, Tumar, Tunduk, hornStripTile } from '@/components/ornaments';
 import type { TKey } from '@/i18n';
 
 const TIME_OPTIONS = [
@@ -19,15 +19,14 @@ const TIME_OPTIONS = [
 
 const BUDGET_QUICK = [5000, 10000, 20000, 40000];
 
-const themeOrnament: Record<Theme, 'shyrdak' | 'tunduk' | 'tumar' | 'koshkar'> = {
-  ethno: 'shyrdak',
+const themeOrnament: Record<Theme, 'tunduk' | 'tumar' | 'koshkar'> = {
+  ethno: 'koshkar',
   photo: 'tunduk',
   history: 'tumar',
   trek: 'koshkar',
 };
 
-function ThemeOrnament({ kind, size = 28 }: { kind: 'shyrdak' | 'tunduk' | 'tumar' | 'koshkar'; size?: number }) {
-  if (kind === 'shyrdak') return <ShyrdakTile size={size} />;
+function ThemeOrnament({ kind, size = 28 }: { kind: 'tunduk' | 'tumar' | 'koshkar'; size?: number }) {
   if (kind === 'tunduk') return <Tunduk size={size} color="var(--yellow)" />;
   if (kind === 'tumar') return <Tumar size={size} color="var(--yellow)" />;
   return <KoshkarMuyuz size={size} color="var(--yellow)" />;
@@ -118,12 +117,13 @@ export default function Wizard() {
                   )}
                   {/* 15% pattern backdrop on selected card */}
                   {selected && (
-                    <span className="absolute inset-0 opacity-15" aria-hidden="true">
+                    <span className="absolute inset-0 opacity-[0.15]" aria-hidden="true">
                       <span
                         className="block h-full w-full"
                         style={{
-                          backgroundImage: `url("data:image/svg+xml,${encodeURIComponent(shyrdakMini())}")`,
-                          backgroundSize: '60px 60px',
+                          backgroundImage: hornStripTile('rgba(255,255,255,0.4)'),
+                          backgroundRepeat: 'repeat',
+                          backgroundSize: '84px 42px',
                         }}
                       />
                     </span>
@@ -249,8 +249,4 @@ export default function Wizard() {
       </div>
     </div>
   );
-}
-
-function shyrdakMini(): string {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60" width="60" height="60"><rect width="60" height="60" fill="transparent"/><path d="M30 5 L55 30 L30 55 L5 30 Z" fill="none" stroke="#FFFFFF" stroke-width="3"/><path d="M30 15 L45 30 L30 45 L15 30 Z" fill="none" stroke="#F9C80E" stroke-width="2"/></svg>`;
 }

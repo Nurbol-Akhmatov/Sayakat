@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Clock, Users, Star, AlertTriangle, ChevronRight } from 'lucide-react';
+import { Clock, Users, Star, TriangleAlert as AlertTriangle, ChevronRight } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import { matchRoutes, type MatchResult } from '@/lib/matcher';
 import { formatSom } from '@/lib/format';
 import { themeGradient } from '@/data/pricing';
 import { themeIcons } from '@/pages/themeIcons';
-import { CornerOrnament, OrnamentDivider, Tumar } from '@/components/ornaments';
+import { KoshkarMuyuz, OrnamentDivider, Tumar } from '@/components/ornaments';
 import type { TKey } from '@/i18n';
 
 export default function Results() {
@@ -48,8 +48,8 @@ export default function Results() {
     return (
       <div className="mx-auto max-w-xl animate-fade-up text-center">
         <div className="card relative overflow-hidden p-8">
-          <div className="absolute right-0 top-0" aria-hidden="true">
-            <CornerOrnament size={48} />
+          <div className="absolute right-4 top-4 opacity-20" aria-hidden="true">
+            <KoshkarMuyuz size={38} color="var(--red)" className="rotate-90" />
           </div>
           <Tumar size={56} color="var(--red)" className="mx-auto" />
           <h1 className="mt-4 text-xl font-bold text-brand-navy">{t('res.empty.title')}</h1>
@@ -96,8 +96,8 @@ export default function Results() {
               className="card block overflow-hidden hover:shadow-md"
             >
               <div className="relative">
-                <div className="absolute right-0 top-0 z-10" aria-hidden="true">
-                  <CornerOrnament size={44} color="#FFFFFF" />
+                <div className="absolute right-3 top-3 z-10 opacity-75" aria-hidden="true">
+                  <KoshkarMuyuz size={34} color="#FFFFFF" className="rotate-90" />
                 </div>
                 <div className={`relative flex h-28 items-center justify-center bg-gradient-to-br ${themeGradient[r.route.theme]}`}>
                   <Icon size={40} aria-hidden className="text-white/90" />
