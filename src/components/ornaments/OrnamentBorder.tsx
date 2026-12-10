@@ -1,4 +1,4 @@
-import { thirdStripTile } from './tiles';
+import { tumarStripTile } from './tiles';
 
 interface OrnamentBorderProps {
   height?: number;
@@ -14,9 +14,9 @@ export default function OrnamentBorder({ height = 32, className, color }: Orname
       className={className}
       style={{
         height,
-        backgroundImage: thirdStripTile(c),
+        backgroundImage: tumarStripTile(c),
         backgroundRepeat: 'repeat-x',
-        backgroundSize: '128px 32px',
+        backgroundSize: '96px 32px',
         backgroundPosition: 'left top',
       }}
       aria-hidden="true"
