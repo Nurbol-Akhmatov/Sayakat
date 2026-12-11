@@ -18,8 +18,8 @@ export interface TicketSlot {
 export interface Ticket {
   id: string;
   routeId: string;
-  routeName: { ky: string; ru: string };
-  region: { ky: string; ru: string };
+  routeName: { ky: string; ru: string; en: string };
+  region: { ky: string; ru: string; en: string };
   date: string;
   people: number;
   buyerName: string;
@@ -44,6 +44,19 @@ const defaultWizard: WizardState = { theme: null, hours: 24, people: 2, budget: 
 
 const AppContext = createContext<AppState | null>(null);
 
+const LANGS: Lang[] = ['ky', 'ru', 'en'];
+
+function loadLang(): Lang {
+  try {
+    const raw = localStorage.getItem('sayakat.lang');
+    if (!raw) return 'ky';
+    const parsed: unknown = JSON.parse(raw);
+    return LANGS.includes(parsed as Lang) ? (parsed as Lang) : 'ky';
+  } catch {
+    return 'ky';
+  }
+}
+
 function load<T>(key: string, fallback: T): T {
   try {
     const raw = localStorage.getItem(key);
@@ -54,7 +67,7 @@ function load<T>(key: string, fallback: T): T {
 }
 
 export function AppProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>(() => load<Lang>('sayakat.lang', 'ky'));
+  const [lang, setLangState] = useState<Lang>(loadLang);
   const [wizard, setWizardState] = useState<WizardState>(() => load<WizardState>('sayakat.wizard', defaultWizard));
   const [tickets, setTickets] = useState<Ticket[]>(() => load<Ticket[]>('sayakat.tickets', []));
 

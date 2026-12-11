@@ -1,6 +1,5 @@
 import type { OrnamentProps } from './types';
 
-// 48x48 corner overlay: bold filled koshkar muyuz quarter, for card corners.
 export default function CornerOrnament({ size = 48, className, color }: OrnamentProps) {
   return (
     <svg
@@ -13,13 +12,11 @@ export default function CornerOrnament({ size = 48, className, color }: Ornament
       preserveAspectRatio="xMidYMid meet"
       aria-hidden="true"
     >
-      <g stroke="currentColor" strokeWidth={8} strokeLinecap="round" strokeLinejoin="round">
-        <path d="M4 4 H44 M4 4 V44" />
-        <path d="M4 4 C20 4 28 12 28 28" />
-        <path d="M4 4 C4 20 12 28 28 28" />
+      <g stroke="currentColor" strokeWidth={4} strokeLinecap="round">
+        <path d="M4 4 C22 4 34 14 34 30 C34 40 25 45 18 40 C12 36 15 28 21 29" />
+        <path d="M4 4 C4 22 14 34 30 34 C40 34 45 25 40 18 C36 12 28 15 29 21" />
       </g>
-      <path d="M14 30 L20 36 L14 42 L8 36 Z" fill="currentColor" />
-      <path d="M30 14 L36 20 L30 26 L24 20 Z" fill="currentColor" />
+      <circle cx="4" cy="4" r="3" fill="currentColor" />
     </svg>
   );
 }

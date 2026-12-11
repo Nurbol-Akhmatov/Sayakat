@@ -45,6 +45,9 @@ export function haversine(a: { lat: number; lng: number }, b: { lat: number; lng
   return 2 * R * Math.asin(Math.sqrt(h));
 }
 
+/** Round to whole tens so every price line looks clean (7 200 instead of 7 227). */
+const round10 = (v: number): number => Math.round(v / 10) * 10;
+
 /** Cost formula. Mock constants live in /src/data/pricing.ts — replace with real partner API later. */
 export function calculateRoute(args: {
   distanceKm: number;
@@ -74,16 +77,19 @@ export function calculateRoute(args: {
 
   const fees = entryFeePerPerson * people;
 
-  const subtotal = car + stay + guide + fees;
-  const service = subtotal * p.serviceFeeRate;
-  const total = Math.round((subtotal + service) / 100) * 100;
+  const transport = round10(car);
+  const stayR = round10(stay);
+  const guideR = round10(guide);
+  const subtotal = transport + stayR + guideR + fees;
+  const service = round10(subtotal * p.serviceFeeRate);
+  const total = subtotal + service;
 
   return {
-    transport: Math.round(car),
-    stay: Math.round(stay),
-    guide: Math.round(guide),
+    transport,
+    stay: stayR,
+    guide: guideR,
     fees,
-    service: Math.round(total - subtotal),
+    service,
     total,
   };
 }

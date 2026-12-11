@@ -38,7 +38,7 @@ export default function Verify() {
   return (
     <div className="mx-auto max-w-md animate-fade-up">
       <div className="card overflow-hidden p-0 text-center">
-        <div className="bg-emerald-50 px-5 py-8">
+        <div className="bg-emerald-50/80 px-5 py-8 backdrop-blur-sm">
           <span className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
             <ShieldCheck size={44} aria-hidden />
           </span>
@@ -61,7 +61,7 @@ export default function Verify() {
           </div>
           <div className="flex justify-between">
             <span className="text-brand-navy/60">{t('label.total')}</span>
-            <span className="font-bold text-brand-red">{formatSom(ticket.total)}</span>
+            <span className="font-bold text-brand-red">{formatSom(ticket.total, lang)}</span>
           </div>
         </div>
 
@@ -72,7 +72,7 @@ export default function Verify() {
             {ticket.slots.map((slot) => {
               const Icon = slotIcons[slot.kind];
               return (
-                <div key={slot.kind} className="flex items-center gap-3 rounded-xl bg-brand-cream p-3">
+                <div key={slot.kind} className="flex items-center gap-3 rounded-xl bg-brand-cream/75 p-3 backdrop-blur-sm">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-red/10 text-brand-red">
                     <Icon size={17} aria-hidden />
                   </span>

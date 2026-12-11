@@ -12,10 +12,10 @@ import type { TKey } from '@/i18n';
 import { KoshkarMuyuz, OrnamentDivider } from '@/components/ornaments';
 
 const PAYMENTS = [
-  { id: 'elsom', label: 'Элсом' },
-  { id: 'odengi', label: 'O!Деньги' },
-  { id: 'mbank', label: 'MBank' },
-  { id: 'card', label: 'Карта' },
+  { id: 'elsom', label: { ky: 'Элсом', ru: 'Элсом', en: 'ElSom' } },
+  { id: 'odengi', label: { ky: 'O!Деньги', ru: 'O!Деньги', en: 'O!Money' } },
+  { id: 'mbank', label: { ky: 'MBank', ru: 'MBank', en: 'MBank' } },
+  { id: 'card', label: { ky: 'Карта', ru: 'Карта', en: 'Card' } },
 ];
 
 export default function Checkout() {
@@ -135,7 +135,7 @@ export default function Checkout() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder={t('checkout.namePlaceholder')}
-            className="mt-1.5 min-h-[44px] w-full rounded-xl border-2 border-brand-navy/10 bg-white px-4 text-sm outline-none transition-colors focus:border-brand-red"
+            className="mt-1.5 min-h-[44px] w-full rounded-xl border-2 border-brand-navy/10 bg-white/75 px-4 backdrop-blur-sm text-sm outline-none transition-colors focus:border-brand-red"
           />
         </label>
 
@@ -146,7 +146,7 @@ export default function Checkout() {
             inputMode="tel"
             value={phone}
             onChange={(e) => setPhone(formatPhone(e.target.value))}
-            className="mt-1.5 min-h-[44px] w-full rounded-xl border-2 border-brand-navy/10 bg-white px-4 text-sm outline-none transition-colors focus:border-brand-red"
+            className="mt-1.5 min-h-[44px] w-full rounded-xl border-2 border-brand-navy/10 bg-white/75 px-4 backdrop-blur-sm text-sm outline-none transition-colors focus:border-brand-red"
           />
         </label>
 
@@ -158,7 +158,7 @@ export default function Checkout() {
               value={date}
               min={new Date().toISOString().slice(0, 10)}
               onChange={(e) => setDate(e.target.value)}
-              className="mt-1.5 min-h-[44px] w-full rounded-xl border-2 border-brand-navy/10 bg-white px-3 text-sm outline-none transition-colors focus:border-brand-red"
+              className="mt-1.5 min-h-[44px] w-full rounded-xl border-2 border-brand-navy/10 bg-white/75 px-3 backdrop-blur-sm text-sm outline-none transition-colors focus:border-brand-red"
             />
           </label>
           <label className="block">
@@ -169,7 +169,7 @@ export default function Checkout() {
               max={8}
               value={people}
               onChange={(e) => setPeople(Math.min(8, Math.max(1, Number(e.target.value) || 1)))}
-              className="mt-1.5 min-h-[44px] w-full rounded-xl border-2 border-brand-navy/10 bg-white px-3 text-sm outline-none transition-colors focus:border-brand-red"
+              className="mt-1.5 min-h-[44px] w-full rounded-xl border-2 border-brand-navy/10 bg-white/75 px-3 backdrop-blur-sm text-sm outline-none transition-colors focus:border-brand-red"
             />
           </label>
         </div>
@@ -189,7 +189,7 @@ export default function Checkout() {
                     : 'bg-brand-navy/5 text-brand-navy hover:bg-brand-navy/10'
                 }`}
               >
-                {p.label}
+                {p.label[lang]}
               </button>
             ))}
           </div>
@@ -203,7 +203,7 @@ export default function Checkout() {
 
         <div className="flex items-center justify-between border-t border-brand-navy/10 pt-4">
           <span className="text-sm font-medium text-brand-navy/70">{t('label.total')}</span>
-          <span className="text-xl font-bold text-brand-red">{formatSom(total)}</span>
+          <span className="text-xl font-bold text-brand-red">{formatSom(total, lang)}</span>
         </div>
 
         <button type="button" onClick={submit} disabled={processing} className="btn-primary w-full">
@@ -213,7 +213,7 @@ export default function Checkout() {
             </>
           ) : (
             <>
-              <CreditCard size={18} aria-hidden /> {t('btn.pay')} · {formatSom(total)}
+              <CreditCard size={18} aria-hidden /> {t('btn.pay')} · {formatSom(total, lang)}
             </>
           )}
         </button>

@@ -4,8 +4,7 @@ import { Clock, Users, Star, TriangleAlert as AlertTriangle, ChevronRight } from
 import { useApp } from '@/context/AppContext';
 import { matchRoutes, type MatchResult } from '@/lib/matcher';
 import { formatSom } from '@/lib/format';
-import { themeGradient } from '@/data/pricing';
-import { themeIcons } from '@/pages/themeIcons';
+import RoutePhoto from '@/components/RoutePhoto';
 import { KoshkarMuyuz, OrnamentDivider, Tumar } from '@/components/ornaments';
 import type { TKey } from '@/i18n';
 
@@ -46,7 +45,7 @@ export default function Results() {
   if (output.results.length === 0) {
     const deficit = output.cheapestMissing;
     return (
-      <div className="mx-auto max-w-xl animate-fade-up text-center">
+      <div className="mx-auto max-w-xl animate-fade-up px-4 text-center">
         <div className="card relative overflow-hidden p-8">
           <div className="absolute right-4 top-4 opacity-20" aria-hidden="true">
             <KoshkarMuyuz size={38} color="var(--red)" className="rotate-90" />
@@ -57,7 +56,7 @@ export default function Results() {
           {deficit && (
             <p className="mt-3 inline-flex items-center gap-2 rounded-xl bg-brand-gold/20 px-4 py-2 text-sm font-semibold text-brand-navy">
               <AlertTriangle size={16} aria-hidden />
-              {t('label.needMore')} {formatSom(deficit.deficit)}
+              {t('label.needMore')} {formatSom(deficit.deficit, lang)}
             </p>
           )}
           <button type="button" onClick={() => navigate('/wizard')} className="btn-primary mt-6 w-full">
@@ -73,6 +72,13 @@ export default function Results() {
     optimal: 'res.badge.optimal',
     comfort: 'res.badge.comfort',
   };
+
+  const count = output.results.length;
+  const ruVariantWord = count === 1 ? 'лучший вариант' : count >= 5 ? 'лучших вариантов' : 'лучших варианта';
+  const subtitle = t('res.subtitle')
+    .replace('{count}', String(count))
+    .replace('{word}', lang === 'ru' ? ruVariantWord : lang === 'en' ? (count === 1 ? 'match' : 'matches') : 'вариант')
+    .replace('{all}', lang === 'ru' && count === 1 ? 'всё' : 'все');
   const badgeStyle: Record<MatchResult['badge'], string> = {
     economy: 'bg-emerald-100 text-emerald-800',
     optimal: 'bg-brand-gold/30 text-brand-navy',
@@ -82,12 +88,11 @@ export default function Results() {
   return (
     <div className="mx-auto max-w-xl animate-fade-up">
       <h1 className="text-xl font-bold text-brand-navy sm:text-2xl">{t('res.title')}</h1>
-      <p className="mt-1 text-sm text-brand-navy/60">{t('res.subtitle')}</p>
+      <p className="mt-1 text-sm text-brand-navy/60">{subtitle}</p>
       <OrnamentDivider className="my-4" />
 
       <div className="mt-5 space-y-4">
-        {output.results.map((r, i) => {
-          const Icon = themeIcons[r.route.theme];
+        {output.results.map((r) => {
           return (
             <Link
               key={r.route.id}
@@ -96,25 +101,20 @@ export default function Results() {
               className="card block overflow-hidden hover:shadow-md"
             >
               <div className="relative">
-                <div className="absolute right-3 top-3 z-10 opacity-75" aria-hidden="true">
-                  <KoshkarMuyuz size={34} color="#FFFFFF" className="rotate-90" />
-                </div>
-                <div className={`relative flex h-28 items-center justify-center bg-gradient-to-br ${themeGradient[r.route.theme]}`}>
-                  <Icon size={40} aria-hidden className="text-white/90" />
+                <RoutePhoto route={r.route} lang={lang} className="h-40 w-full" />
                 <span className={`absolute left-3 top-3 rounded-full px-3 py-1 text-xs font-bold ${badgeStyle[r.badge]}`}>
                   {t(badgeKey[r.badge])}
                 </span>
                 {r.nearTheme && (
-                  <span className="absolute right-3 top-3 rounded-full bg-white/85 px-3 py-1 text-xs font-semibold text-brand-navy">
+                  <span className="absolute right-3 top-3 rounded-full bg-white/80 px-3 py-1 text-xs font-semibold text-brand-navy backdrop-blur-sm">
                     {t('res.badge.nearTheme')}
                   </span>
                 )}
                 {r.route.permit && (
                   <span className="absolute bottom-3 right-3 rounded-full bg-brand-gold px-3 py-1 text-xs font-bold text-brand-navy">
-                    {lang === 'ky' ? 'Тажрыйбалуу жолоочулар үчүн' : 'Для опытных'}
+                    {t('res.permitExperienced')}
                   </span>
                 )}
-                </div>
               </div>
               <div className="p-4">
                 <h2 className="text-base font-bold leading-snug text-brand-navy">{r.route.name[lang]}</h2>
@@ -136,9 +136,9 @@ export default function Results() {
                 </div>
                 <div className="mt-3 flex items-end justify-between">
                   <div>
-                    <p className="text-lg font-bold text-brand-red">{formatSom(r.total)}</p>
+                    <p className="text-lg font-bold text-brand-red">{formatSom(r.total, lang)}</p>
                     <p className="text-xs text-brand-navy/60">
-                      ≈ {formatSom(r.perPerson)} {t('label.perPerson')}
+                      ≈ {formatSom(r.perPerson, lang)} {t('label.perPerson')}
                     </p>
                   </div>
                   <span className="inline-flex items-center gap-1 text-sm font-semibold text-brand-red">
@@ -146,7 +146,6 @@ export default function Results() {
                   </span>
                 </div>
               </div>
-              <span className="hidden">{i}</span>
             </Link>
           );
         })}

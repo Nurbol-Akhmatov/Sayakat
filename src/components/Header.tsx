@@ -1,40 +1,46 @@
 import { Link } from 'react-router-dom';
-import { Compass } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
-import { OrnamentBorder, Tunduk } from './ornaments';
+import type { Lang } from '@/i18n';
+import { OrnamentBorder } from './ornaments';
+
+const languages: { value: Lang; label: string }[] = [
+  { value: 'ky', label: 'КЫР' },
+  { value: 'ru', label: 'РУС' },
+  { value: 'en', label: 'EN' },
+];
 
 export default function Header() {
-  const { lang, setLang } = useApp();
+  const { lang, setLang, t } = useApp();
   return (
-    <header className="sticky top-0 z-30 bg-brand-cream/95 backdrop-blur">
+    <header className="sticky top-0 z-30 bg-brand-cream/85 backdrop-blur-md">
       <div className="border-b border-brand-navy/10">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
           <Link to="/" className="flex items-center gap-2" aria-label="SAYAKAT">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl text-white" style={{ backgroundColor: 'var(--red)' }}>
-              <Tunduk size={22} />
-            </span>
-            <span className="flex items-center gap-2">
-              <span className="text-lg font-bold tracking-wide text-brand-navy">SAYAKAT</span>
-              <Compass size={16} className="text-brand-navy/40" aria-hidden />
-            </span>
+            <img
+              src="/logo-emblem.png"
+              alt=""
+              aria-hidden="true"
+              className="h-10 w-10 object-contain"
+            />
+            <span className="text-lg font-bold tracking-wide text-brand-navy">SAYAKAT</span>
           </Link>
           <div
             className="flex overflow-hidden rounded-lg border-2 border-brand-navy/15 text-xs font-semibold"
             role="group"
-            aria-label="Language switch"
+            aria-label={t('lang.switch')}
           >
-            {(['ky', 'ru'] as const).map((l) => (
+            {languages.map(({ value, label }) => (
               <button
-                key={l}
+                key={value}
                 type="button"
-                onClick={() => setLang(l)}
-                aria-pressed={lang === l}
+                onClick={() => setLang(value)}
+                aria-pressed={lang === value}
                 className={`min-h-[36px] px-3 transition-colors ${
-                  lang === l ? 'text-white' : 'bg-white text-brand-navy hover:bg-brand-navy/5'
+                  lang === value ? 'text-white' : 'bg-white/70 text-brand-navy hover:bg-brand-navy/5'
                 }`}
-                style={lang === l ? { backgroundColor: 'var(--red)' } : undefined}
+                style={lang === value ? { backgroundColor: 'var(--red)' } : undefined}
               >
-                {l === 'ky' ? 'КЫР' : 'РУС'}
+                {label}
               </button>
             ))}
           </div>

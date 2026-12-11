@@ -1,14 +1,15 @@
 import { useMemo, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import { Car, Chrome as Home, Compass as CompassIcon, QrCode, Star, Phone, Clock, TriangleAlert as AlertTriangle, Lightbulb, ChevronLeft, Users } from 'lucide-react';
+import { Car, Home, Compass as CompassIcon, QrCode, Star, Phone, Clock, TriangleAlert as AlertTriangle, Lightbulb, ChevronLeft, Users } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import { routes, HUB_NAMES } from '@/data/routes';
 import { calculateRoute, distanceForRoute } from '@/lib/matcher';
 import { formatSom } from '@/lib/format';
 import { getPartner, driverIncludes, stayIncludes, guideIncludes, ticketIncludes } from '@/data/partners';
-import { themeGradient, type Tariff } from '@/data/pricing';
+import { type Tariff } from '@/data/pricing';
 import RouteMap from '@/components/RouteMap';
-import { themeIcons } from '@/pages/themeIcons';
+import RoutePhoto from '@/components/RoutePhoto';
+import SeasonPreparation from '@/components/SeasonPreparation';
 import { KoshkarMuyuz, OrnamentDivider } from '@/components/ornaments';
 import type { TKey } from '@/i18n';
 
@@ -46,7 +47,6 @@ export default function RouteDetail() {
     );
   }
 
-  const Icon = themeIcons[route.theme];
   const hours = wizard.hours;
   const nights = hours <= 8 ? 0 : Math.max(1, Math.round(hours / 24) - 1);
   const people = wizard.people;
@@ -108,14 +108,10 @@ export default function RouteDetail() {
       </button>
 
       {/* hero */}
-      <div className={`relative flex h-36 items-center justify-center overflow-hidden rounded-3xl bg-gradient-to-br ${themeGradient[route.theme]}`}>
-        <Icon size={48} aria-hidden className="text-white/90" />
-        <div className="absolute bottom-3 left-3 opacity-75" aria-hidden="true">
-          <KoshkarMuyuz size={38} color="#FFFFFF" />
-        </div>
-        <div className="absolute bottom-3 right-3 opacity-75" aria-hidden="true">
-          <KoshkarMuyuz size={38} color="#FFFFFF" className="scale-x-[-1]" />
-        </div>
+      <div className="relative overflow-hidden rounded-3xl">
+        <RoutePhoto route={route} lang={lang} className="h-56 w-full sm:h-64" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-brand-navy/70 via-transparent to-transparent" aria-hidden="true" />
+        <h1 className="absolute bottom-3 left-4 right-4 text-xl font-bold text-white drop-shadow-sm sm:text-2xl">{route.name[lang]}</h1>
         {route.permit && (
           <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-brand-gold px-3 py-1 text-xs font-bold text-brand-navy">
             <AlertTriangle size={13} aria-hidden /> {t('label.permit')}
@@ -123,8 +119,8 @@ export default function RouteDetail() {
         )}
       </div>
 
-      <h1 className="mt-4 text-2xl font-bold leading-tight text-brand-navy">{route.name[lang]}</h1>
-      <p className="mt-1 text-sm text-brand-navy/60">
+      <h1 className="sr-only">{route.name[lang]}</h1>
+      <p className="mt-3 text-sm text-brand-navy/60">
         {route.region[lang]} · {HUB_NAMES[route.hub][lang]} →
       </p>
       <p className="mt-3 text-sm leading-relaxed text-brand-navy/80">{route.summary[lang]}</p>
@@ -162,6 +158,8 @@ export default function RouteDetail() {
         ))}
       </ul>
 
+      <SeasonPreparation routeId={route.id} lang={lang} />
+
       {/* tariff switch */}
       <div className="mt-8">
         <div className="flex items-center justify-center gap-3">
@@ -181,7 +179,7 @@ export default function RouteDetail() {
               className={`min-h-[44px] rounded-xl text-sm font-semibold transition-all active:scale-[0.98] ${
                 tariff === tar
                   ? 'bg-brand-red text-white shadow'
-                  : 'bg-white text-brand-navy ring-1 ring-brand-navy/10 hover:ring-brand-navy/25'
+                  : 'bg-white/75 text-brand-navy ring-1 ring-brand-navy/10 backdrop-blur-sm hover:ring-brand-navy/25'
               }`}
             >
               {t(`tariff.${tar}` as TKey)}
@@ -199,7 +197,7 @@ export default function RouteDetail() {
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-red/10 text-brand-red">
                   <PIcon size={20} aria-hidden />
                 </span>
-                <p className="text-sm font-bold text-brand-navy">{formatSom(price)}</p>
+                <p className="text-sm font-bold text-brand-navy">{formatSom(price, lang)}</p>
               </div>
               <h3 className="mt-2 text-sm font-bold text-brand-navy">{title}</h3>
               <p className="text-xs text-brand-navy/70">{partner}</p>
@@ -225,7 +223,7 @@ export default function RouteDetail() {
       <ol className="mt-3 space-y-0 border-l-2 border-brand-red/20 pl-5">
         {itineraryItems.map((it, i) => (
           <li key={i} className="relative pb-5 last:pb-0">
-            <span className="absolute -left-[27px] top-1 h-3 w-3 rounded-full border-2 border-brand-red bg-white" aria-hidden />
+            <span className="absolute -left-[27px] top-1 h-3 w-3 rounded-full border-2 border-brand-red bg-white/80" aria-hidden />
             <p className="text-xs font-semibold text-brand-red">
               {t('route.day')} {it.day} · {it.time}
             </p>
@@ -235,7 +233,7 @@ export default function RouteDetail() {
       </ol>
 
       {/* map */}
-      <h2 className="mt-8 text-lg font-bold text-brand-navy">Карта</h2>
+      <h2 className="mt-8 text-lg font-bold text-brand-navy">{t('map.title')}</h2>
       <div className="mt-3">
         <RouteMap route={route} />
       </div>
@@ -253,15 +251,15 @@ export default function RouteDetail() {
         ].map((row) => (
           <div key={row.label} className="flex items-center justify-between px-4 py-3 text-sm">
             <span className="text-brand-navy/70">{row.label}</span>
-            <span className="font-semibold text-brand-navy">{formatSom(row.value)}</span>
+            <span className="font-semibold text-brand-navy">{formatSom(row.value, lang)}</span>
           </div>
         ))}
         <div className="flex items-center justify-between bg-brand-red/5 px-4 py-3">
           <span className="font-bold text-brand-navy">{t('label.total')}</span>
-          <span className="text-lg font-bold text-brand-red">{formatSom(prices.total)}</span>
+          <span className="text-lg font-bold text-brand-red">{formatSom(prices.total, lang)}</span>
         </div>
         <div className="px-4 py-2.5 text-xs text-brand-navy/60">
-          ≈ {formatSom(Math.ceil(prices.total / people))} {t('label.perPerson')}
+          ≈ {formatSom(Math.ceil(prices.total / people), lang)} {t('label.perPerson')}
         </div>
       </div>
 
@@ -280,12 +278,12 @@ export default function RouteDetail() {
       </ul>
 
       {/* sticky book button */}
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-brand-navy/10 bg-white/95 p-3 backdrop-blur no-print">
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-brand-navy/10 bg-brand-cream/90 p-3 backdrop-blur no-print">
         <div className="mx-auto flex max-w-3xl items-center gap-3 px-1">
           <div className="min-w-0">
-            <p className="text-lg font-bold leading-tight text-brand-red">{formatSom(prices.total)}</p>
+            <p className="text-lg font-bold leading-tight text-brand-red">{formatSom(prices.total, lang)}</p>
             <p className="truncate text-xs text-brand-navy/60">
-              {nights > 0 ? `${nights} ${t('label.days')} · ` : ''}{people} {t('label.perPerson') === 'адамга' ? 'адам' : 'чел.'}
+              {nights > 0 ? `${nights} ${t('label.days')} · ` : ''}{people} {t('label.peopleShort')}
             </p>
           </div>
           <button

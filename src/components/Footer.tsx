@@ -13,7 +13,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="mt-12 bg-white">
+    <footer className="mt-12 bg-brand-cream/80 backdrop-blur-md">
       <div style={{ backgroundColor: 'var(--navy)' }}>
         <OrnamentBorder height={32} color="var(--yellow)" />
       </div>
@@ -28,6 +28,15 @@ export default function Footer() {
           >
             <Zap size={16} aria-hidden /> {t('footer.demo')}
           </button>
+          <div className="mt-3">
+            <button
+              type="button"
+              onClick={() => document.getElementById('sayakat-feedback-trigger')?.click()}
+              className="text-xs font-semibold text-brand-navy/50 hover:text-brand-red"
+            >
+              {t('footer.feedback')}
+            </button>
+          </div>
         </div>
       </div>
     </footer>
